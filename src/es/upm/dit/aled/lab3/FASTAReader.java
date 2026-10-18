@@ -179,7 +179,7 @@ public class FASTAReader {
 	 *         pattern (with up to 1 errors) in the data.
 	 */
 	public List<Integer> searchSNV(byte[] pattern) {
-		// TODO
+		// tengo que completar esto
 		return null;
 	}
 
