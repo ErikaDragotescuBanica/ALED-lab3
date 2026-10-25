@@ -135,7 +135,7 @@ public class FASTAReader {
 	 * pattern when one has been found to be different.
 	 */
 	private boolean compareImproved(byte[] pattern, int position) throws FASTAException {
-		// TODO
+		// Tengo que completar todos los métodos
 		return false;
 	}
 
