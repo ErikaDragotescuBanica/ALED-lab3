@@ -162,7 +162,7 @@ public class FASTAReader {
 	 *         pattern in the data.
 	 */
 	public List<Integer> search(byte[] pattern) {
-		// TODO
+		// tengo que completar esto
 		return null;
 	}
 
