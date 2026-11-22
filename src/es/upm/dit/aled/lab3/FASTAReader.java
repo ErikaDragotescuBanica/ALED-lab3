@@ -43,7 +43,7 @@ public class FASTAReader {
 	 * if there is a problem accessing the file or the file is to big to fit in an
 	 * array.
 	 */
-	private void readFile(String fileName) throws IOException {
+	private void readFile(String fileName) throws IOException {//entendido este método
 		File f = new File(fileName);
 		FileInputStream fis = new FileInputStream(f);
 		DataInput fid = new DataInputStream(fis);
