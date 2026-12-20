@@ -5,6 +5,7 @@ import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -43,7 +44,7 @@ public class FASTAReader {
 	 * if there is a problem accessing the file or the file is to big to fit in an
 	 * array.
 	 */
-	private void readFile(String fileName) throws IOException {//entendido este método
+	private void readFile(String fileName) throws IOException {
 		File f = new File(fileName);
 		FileInputStream fis = new FileInputStream(f);
 		DataInput fid = new DataInputStream(fis);
@@ -135,8 +136,15 @@ public class FASTAReader {
 	 * pattern when one has been found to be different.
 	 */
 	private boolean compareImproved(byte[] pattern, int position) throws FASTAException {
-		// Tengo que completar todos los métodos
-		return false;
+		if (position + pattern.length > validBytes) {
+			throw new FASTAException("Pattern goes beyond the end of the FASTA file.");
+		}
+		for (int i = 0; i < pattern.length; i++) {
+			if (pattern[i] != content[position + i]) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/*
@@ -148,8 +156,14 @@ public class FASTAReader {
 	 * ones present in the indicated position.
 	 */
 	private int compareNumErrors(byte[] pattern, int position) throws FASTAException {
-		// TODO
-		return -1;
+		if (position + pattern.length > validBytes)
+			throw new FASTAException("Pattern goes beyond the end of the FASTA file.");
+		int numErrors = 0;
+		for (int i = 0; i < pattern.length; i++)
+			if (pattern[i] != content[position + i]) {
+				numErrors++;
+			}
+		return numErrors;
 	}
 
 	/**
@@ -162,8 +176,17 @@ public class FASTAReader {
 	 *         pattern in the data.
 	 */
 	public List<Integer> search(byte[] pattern) {
-		// pasaré a limpio todos los métodos que tengo ya hechos en sucio a limpio esta semana
-		return null;
+
+		List<Integer> hits = new ArrayList<Integer>();
+		for (int i = 0; i < validBytes; i++) {
+			try {
+				if (compare(pattern, i))
+					hits.add(i);
+			} catch (FASTAException e) {
+				break;
+			}
+		}
+		return hits;
 	}
 
 	/**
@@ -179,8 +202,17 @@ public class FASTAReader {
 	 *         pattern (with up to 1 errors) in the data.
 	 */
 	public List<Integer> searchSNV(byte[] pattern) {
-		// tengo que completar esto
-		return null;
+		List<Integer> hits = new ArrayList<Integer>();
+		for (int i = 0; i < validBytes; i++) {
+			try {
+				if (compareNumErrors(pattern, i) <= 1)
+					hits.add(i);
+			} catch (FASTAException e) {
+				break;
+			}
+		}
+		return hits;
+		
 	}
 
 	public static void main(String[] args) {
