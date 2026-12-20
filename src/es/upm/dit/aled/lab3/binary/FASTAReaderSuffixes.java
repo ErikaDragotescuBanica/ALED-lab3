@@ -1,5 +1,6 @@
 package es.upm.dit.aled.lab3.binary;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -78,8 +79,75 @@ public class FASTAReaderSuffixes extends FASTAReader {
 	 */
 	@Override
 	public List<Integer> search(byte[] pattern) {
-		// completado aparte ya
-		return null;
+		List<Integer> matches = new ArrayList<Integer>();
+
+		int hi = suffixes.length;
+		int lo = 0;
+		int index = 0;
+
+		int m;
+		int posSuffix;
+
+		boolean found = false;
+		int posInSuffixes = 0;
+
+		while (!found && ((hi - lo) > 1)) {
+			m = (lo + hi) / 2;
+			posSuffix = suffixes[m].suffixIndex;
+
+			if (pattern[index] == content[posSuffix + index]) {
+				index++;
+			}
+
+			if (index == pattern.length && (pattern[index - 1] == content[posSuffix + index - 1])) {
+				matches.add(posSuffix);
+				found = true;
+				posInSuffixes = m;
+			}
+			else if (pattern[index] < content[posSuffix + index]) {
+				hi = m--;
+				index = 0;
+			}
+			else if (pattern[index] > content[posSuffix + index]) {
+				lo = m++;
+				index = 0;
+			}
+		}
+		if (found) {
+			int indexSubstract = 1;
+			while (true) {
+				posSuffix = suffixes[posInSuffixes - indexSubstract].suffixIndex;
+				boolean isAlsoMatch = true;
+				for (int s = 0; s < pattern.length; s++) {
+					if (pattern[s] != content[posSuffix + s]) {
+						isAlsoMatch = false;
+						break;
+					}
+				}
+				if (isAlsoMatch) {
+					matches.add(posSuffix);
+					indexSubstract++;
+				} else
+					break;
+			}
+			int indexAdd = 1;
+			while (true) {
+				posSuffix = suffixes[posInSuffixes + indexAdd].suffixIndex;
+				boolean isAlsoMatch = true;
+				for (int s = 0; s < pattern.length; s++) {
+					if (pattern[s] != content[posSuffix + s]) {
+						isAlsoMatch = false;
+						break;
+					}
+				}
+				if (isAlsoMatch) {
+					matches.add(posSuffix);
+					indexAdd++;
+				} else
+					break;
+			}
+		}
+		return matches;
 	}
 
 	public static void main(String[] args) {
